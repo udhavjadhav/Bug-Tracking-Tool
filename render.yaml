@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: frugal-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build:shared && npm run build -w @frugal/api
+    startCommand: node apps/api/dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
