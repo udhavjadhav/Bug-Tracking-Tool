@@ -5,8 +5,8 @@
     "moduleResolution": "node",
     "outDir": "dist",
     "rootDir": "src",
-    "declaration": true
+    "declaration": true,
   },
   "include": ["src"],
-  "exclude": ["dist", "node_modules"]
+  "exclude": ["dist", "node_modules"],
 }
